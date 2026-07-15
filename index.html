@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Vivi - Happy Birthday</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4a2c3a;
+        }
+
+        .particles {
+            position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+        }
+        .particle {
+            position: absolute; font-size: 20px; opacity: 0.6;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .envelope-section {
+            position: fixed; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 100;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
+            transition: opacity 1s ease;
+        }
+        .envelope-section.hidden { opacity: 0; pointer-events: none; }
+
+        .envelope-container {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            cursor: pointer;
+        }
+
+        .envelope-body {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #ff7eb3 0%, #ff5c8d 100%);
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(255, 92, 141, 0.4);
+            z-index: 2;
+            overflow: hidden;
+        }
+        .envelope-body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                linear-gradient(135deg, transparent 49.5%, rgba(255,255,255,0.2) 50%, transparent 50.5%),
+                linear-gradient(-135deg, transparent 49.5%, rgba(255,255,255,0.2) 50%, transparent 50.5%);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 110px;
+            background: linear-gradient(135deg, #ff9ec4 0%, #ff7eb3 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 1s cubic-bezier(0.68, -0.3, 0.265, 1.3);
+            z-index: 4;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cake-seal {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 5;
+            transition: all 0.5s ease;
+        }
+
+        .envelope-card {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 160px;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe0e6 100%);
+            border-radius: 6px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            z-index: 1;
+            transition: transform 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 2px solid rgba(255, 126, 179, 0.3);
+        }
+        .envelope-card .card-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 32px;
+            color: #ff5c8d;
+            text-align: center;
+        }
+        .envelope-card .card-sub {
+            font-size: 11px;
+            color: #888;
+            margin-top: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .envelope-container.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+        .envelope-container.open .cake-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+        }
+        .envelope-container.open .envelope-card {
+            transform: translateX(-50%) translateY(-250px);
+            z-index: 3;
+        }
+        .envelope-container.card-down .envelope-card {
+            transform: translateX(-50%) translateY(100px);
+            opacity: 0;
+            transition: all 1s ease 0.5s;
+        }
+
+        .tap-hint {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff5c8d;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: pulse 2s infinite;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+        }
+
+        .greeting-overlay {
+            position: fixed; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(ellipse at center, rgba(255, 182, 193, 0.95) 0%, rgba(255, 105, 180, 0.95) 100%);
+            z-index: 99; opacity: 0; pointer-events: none;
+            transition: opacity 1s ease;
+            backdrop-filter: blur(10px);
+        }
+        .greeting-overlay.active { opacity: 1; pointer-events: all; }
+        .greeting-text {
+            text-align: center;
+            transform: scale(0.5); opacity: 0;
+            transition: all 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .greeting-overlay.active .greeting-text { transform: scale(1); opacity: 1; }
+        .greeting-text .hai {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px; font-weight: 300;
+            color: white; letter-spacing: 5px; margin-bottom: 20px;
+        }
+        .greeting-text .nama {
+            font-family: 'Great Vibes', cursive;
+            font-size: 100px; color: white;
+            text-shadow: 0 5px 30px rgba(255,255,255,0.5);
+            line-height: 1;
+        }
+        .greeting-text .ucapan {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px; color: white;
+            margin-top: 20px; font-style: italic;
+        }
+
+        .birthday-intro {
+            position: fixed; inset: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: radial-gradient(ellipse at center, #ff9a9e 0%, #fbc2eb 100%);
+            opacity: 0; pointer-events: none; transition: opacity 1s ease;
+            overflow: hidden; z-index: 98;
+        }
+        .birthday-intro.active { opacity: 1; pointer-events: all; }
+        .confetti { position: absolute; width: 10px; height: 10px; opacity: 0; }
+        .birthday-content { text-align: center; z-index: 10; padding: 20px; }
+        .happy-birthday {
+            font-family: 'Great Vibes', cursive;
+            font-size: 100px; color: white;
+            text-shadow: 0 5px 30px rgba(255,255,255,0.5);
+            margin-bottom: 20px;
+            opacity: 0; transform: translateY(50px); transition: all 1s ease;
+        }
+        .birthday-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px; font-weight: 700; color: white;
+            letter-spacing: 8px; margin-bottom: 30px;
+            opacity: 0; transform: translateY(50px); transition: all 1s ease;
+        }
+        .birthday-date {
+            font-size: 20px; color: rgba(255,255,255,0.9);
+            letter-spacing: 3px; margin-bottom: 20px;
+            opacity: 0; transform: translateY(50px); transition: all 1s ease;
+        }
+        .birthday-wish {
+            font-size: 18px; color: rgba(255,255,255,0.95);
+            letter-spacing: 1px; max-width: 600px; margin: 0 auto 40px;
+            line-height: 1.6;
+            opacity: 0; transform: translateY(50px); transition: all 1s ease;
+        }
+        .continue-button {
+            padding: 18px 50px; background: white; color: #ff5c8d;
+            border: none; border-radius: 50px;
+            font-size: 18px; font-weight: 600; letter-spacing: 2px;
+            cursor: pointer;
+            opacity: 0; transform: translateY(50px); transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .continue-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .birthday-intro.active .happy-birthday,
+        .birthday-intro.active .birthday-name,
+        .birthday-intro.active .birthday-date,
+        .birthday-intro.active .birthday-wish,
+        .birthday-intro.active .continue-button {
+            opacity: 1; transform: translateY(0);
+        }
+
+        .photo-gallery {
+            position: relative; width: 100%; min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
+            opacity: 0; pointer-events: none; transition: opacity 1s ease;
+            padding: 50px 0;
+        }
+        .photo-gallery.active { opacity: 1; pointer-events: all; }
+        .gallery-header { text-align: center; padding: 40px 20px; color: white; }
+        .gallery-header h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 60px; text-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+        .gallery-header p { font-size: 16px; letter-spacing: 3px; opacity: 0.9; }
+        .photo-page {
+            position: relative; width: 100%; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            perspective: 2500px; overflow: hidden;
+        }
+        .photo-card {
+            position: relative; width: 500px; height: 600px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .photo-card--3d { transform: rotateY(-15deg) rotateX(5deg); }
+        .photo-card--3d:hover { transform: rotateY(0deg) rotateX(0deg) scale(1.05); }
+        .photo-card--3d img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(255, 92, 141, 0.4), 0 0 100px rgba(255, 126, 179, 0.3);
+        }
+        .photo-card--3d::before {
+            content: ''; position: absolute; inset: 0; border-radius: 20px;
+            background: linear-gradient(135deg, #ff7eb3, #ff5c8d);
+            transform: translateZ(-50px); filter: blur(20px); opacity: 0.6;
+        }
+        .photo-card--framed {
+            padding: 20px; background: white;
+            border: 3px solid #ff7eb3; border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(255, 92, 141, 0.3);
+        }
+        .photo-card--framed img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+
+        .page-indicator {
+            position: fixed; right: 30px; top: 50%;
+            transform: translateY(-50%);
+            display: flex; flex-direction: column; gap: 10px; z-index: 100;
+        }
+        .page-dot {
+            width: 12px; height: 12px; border-radius: 50%;
+            background: rgba(255,255,255,0.4); transition: all 0.3s; cursor: pointer;
+            border: 2px solid white;
+        }
+        .page-dot.active { background: white; transform: scale(1.5); }
+        .auto-scroll-hint {
+            position: fixed; bottom: 30px; left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.9); color: #ff5c8d;
+            padding: 10px 25px; border-radius: 50px;
+            font-size: 12px; letter-spacing: 2px;
+            z-index: 100; opacity: 0; transition: opacity 0.5s;
+        }
+        .auto-scroll-hint.show { opacity: 1; }
+        .music-control {
+            position: fixed; top: 20px; right: 20px;
+            width: 50px; height: 50px; border-radius: 50%;
+            background: white; color: #ff5c8d;
+            border: none; cursor: pointer; z-index: 200;
+            font-size: 24px; display: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2); transition: transform 0.3s;
+        }
+        .music-control:hover { transform: scale(1.1); }
+        .music-control.show { display: block; }
+        .music-control.playing { animation: spin 4s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* ===== PRAYER SECTION ===== */
+        .prayer-section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
+        }
+        .prayer-card {
+            max-width: 650px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(196, 69, 105, 0.2);
+            text-align: center;
+            color: #4a2c3a;
+            border: 2px solid rgba(255, 126, 179, 0.3);
+        }
+        .prayer-card .prayer-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 48px;
+            color: #ff5c8d;
+            margin-bottom: 30px;
+        }
+        .prayer-card .prayer-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            line-height: 2;
+            color: #4a2c3a;
+            margin-bottom: 20px;
+        }
+        .prayer-card .prayer-amen {
+            font-family: 'Great Vibes', cursive;
+            font-size: 36px;
+            color: #ff5c8d;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .envelope-container { width: 280px; height: 200px; }
+            .envelope-body { height: 180px; }
+            .envelope-flap { height: 100px; }
+            .envelope-card { width: 240px; height: 140px; }
+            .envelope-container.open .envelope-card { transform: translateX(-50%) translateY(-220px); }
+            .envelope-container.card-down .envelope-card { transform: translateX(-50%) translateY(80px); }
+            .greeting-text .nama { font-size: 60px; }
+            .happy-birthday { font-size: 60px; }
+            .birthday-name { font-size: 32px; }
+            .photo-card { width: 300px; height: 400px; }
+            .gallery-header h2 { font-size: 40px; }
+            .prayer-card { padding: 40px 25px; }
+            .prayer-card .prayer-title { font-size: 36px; }
+            .prayer-card .prayer-text { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+    <button class="music-control" id="musicControl" onclick="toggleMusic()"></button>
+
+    <!-- 1. ENVELOPE SECTION -->
+    <div class="envelope-section" id="envelopeSection">
+        <div class="envelope-container" id="envelopeContainer" onclick="openEnvelope()">
+            <div class="envelope-body"></div>
+            <div class="envelope-flap"></div>
+            <div class="cake-seal">🎂</div>
+            <div class="envelope-card">
+                <div class="card-text">Untuk Vivi</div>
+                <div class="card-sub">Special Day</div>
+            </div>
+            <div class="tap-hint">✨ Ketuk untuk membuka </div>
+        </div>
+    </div>
+
+    <!-- 2. GREETING OVERLAY -->
+    <div class="greeting-overlay" id="greetingOverlay">
+        <div class="greeting-text">
+            <div class="hai">HAI</div>
+            <div class="nama">Vivi </div>
+            <div class="ucapan">Selamat Ulang Tahun! </div>
+        </div>
+    </div>
+
+    <!-- 3. BIRTHDAY INTRO -->
+    <div class="birthday-intro" id="birthdayIntro">
+        <div class="birthday-content">
+            <h1 class="happy-birthday">Happy Birthday</h1>
+            <h2 class="birthday-name">VIVI</h2>
+            <p class="birthday-date"> 15 Juli 2026 </p>
+            <p class="birthday-wish">Semoga di usia yang baru ini kamu semakin sehat, bahagia, dan sukses dalam segala hal. Tuhan memberkatimu!</p>
+            <button class="continue-button" onclick="showGallery()">Lihat Foto-Foto </button>
+        </div>
+    </div>
+
+    <!-- 4. PHOTO GALLERY (NO CAPTIONS) -->
+    <div class="photo-gallery" id="photoGallery">
+        <div class="gallery-header">
+            <h2>Momen-Momen Indah</h2>
+            <p>KENANGAN</p>
+        </div>
+    </div>
+    <div class="page-indicator" id="pageIndicator" style="display: none;"></div>
+    <div class="auto-scroll-hint" id="autoScrollHint">✨ Auto-scroll aktif </div>
+
+    <!-- 5. PRAYER SECTION (CATHOLIC PRAYER) -->
+    <div class="prayer-section" id="prayerSection" style="opacity: 0; pointer-events: none;">
+        <div class="prayer-card">
+            <h2 class="prayer-title">Doa Untukmu</h2>
+            <p class="prayer-text">
+                Ya Allah yang Maha Baik,<br><br>
+                Terima kasih untuk kehidupan Vivi yang telah Engkau berikan.<br>
+                Di hari ulang tahunnya ini, kami mohon berkat-Mu.<br><br>
+                Lindungilah dia dalam setiap langkah hidupnya.<br>
+                Berikanlah kesehatan, kebahagiaan, dan kedamaian.<br>
+                Bimbinglah dia untuk selalu berjalan di jalan-Mu.<br><br>
+                Semoga Vivi semakin dewasa dalam iman,<br>
+                dan menjadi berkat bagi orang di sekitarnya.<br><br>
+                Dalam nama Yesus Kristus, kami berdoa.<br>
+            </p>
+            <div class="prayer-amen">Amin 🙏</div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="jamrud.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const birthdayImages = [
+            { src: 'IMG-20260715-WA0030.jpg', variant: '3d' },
+            { src: 'IMG-20260715-WA0039.jpg', variant: 'framed' },
+            { src: '1.jpg', variant: '3d' },
+            { src: '2.jpg', variant: 'framed' },
+            { src: '3.jpg', variant: '3d' },
+            { src: '4.jpg', variant: 'framed' },
+            { src: '5.jpg', variant: '3d' },
+            { src: '6.jpg', variant: 'framed' },
+            { src: '7.jpg', variant: '3d' },
+            { src: '8.jpg', variant: 'framed' },
+            { src: '9.jpg', variant: '3d' },
+            { src: '10.jpg', variant: 'framed' },
+            { src: '11.jpg', variant: '3d' },
+            { src: '12.jpg', variant: 'framed' },
+        ];
+
+        let currentPage = 0;
+        let autoScrollInterval = null;
+        let isPlaying = false;
+        let prayerShown = false;
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const emojis = ['🌸', '', '✨', '🌷', '', '🌺'];
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                p.style.left = Math.random() * 100 + '%';
+                p.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(p);
+            }
+        }
+
+        function generatePhotoPages() {
+            const gallery = document.getElementById('photoGallery');
+            const indicator = document.getElementById('pageIndicator');
+            birthdayImages.forEach((img, index) => {
+                const page = document.createElement('div');
+                page.className = 'photo-page';
+                page.id = `page-${index}`;
+                const card = document.createElement('div');
+                card.className = `photo-card photo-card--${img.variant}`;
+                const image = document.createElement('img');
+                image.src = img.src;
+                card.appendChild(image);
+                page.appendChild(card);
+                gallery.appendChild(page);
+                const dot = document.createElement('div');
+                dot.className = 'page-dot';
+                dot.onclick = () => scrollToPage(index);
+                indicator.appendChild(dot);
+            });
+        }
+
+        function playMusic() {
+            const audio = document.getElementById('bgMusic');
+            const btn = document.getElementById('musicControl');
+            audio.volume = 0.5;
+            audio.play().then(() => {
+                isPlaying = true;
+                btn.classList.add('show', 'playing');
+                btn.textContent = '🎵';
+            }).catch(e => {
+                console.log('Audio play failed:', e);
+                btn.classList.add('show');
+                btn.textContent = '🔇';
+            });
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const btn = document.getElementById('musicControl');
+            if (isPlaying) {
+                audio.pause(); btn.classList.remove('playing'); btn.textContent = '🔇'; isPlaying = false;
+            } else {
+                audio.play(); btn.classList.add('playing'); btn.textContent = '🎵'; isPlaying = true;
+            }
+        }
+
+        function openEnvelope() {
+            const container = document.getElementById('envelopeContainer');
+            const section = document.getElementById('envelopeSection');
+            const greeting = document.getElementById('greetingOverlay');
+
+            container.classList.add('open');
+            playMusic();
+
+            setTimeout(() => {
+                container.classList.add('card-down');
+            }, 1500);
+
+            setTimeout(() => {
+                section.classList.add('hidden');
+                setTimeout(() => {
+                    greeting.classList.add('active');
+                    setTimeout(() => {
+                        greeting.classList.remove('active');
+                        setTimeout(() => showBirthdayIntro(), 500);
+                    }, 2500);
+                }, 800);
+            }, 2500);
+        }
+
+        function showBirthdayIntro() {
+            const intro = document.getElementById('birthdayIntro');
+            intro.classList.add('active');
+            createConfetti();
+        }
+
+        function showGallery() {
+            const intro = document.getElementById('birthdayIntro');
+            const gallery = document.getElementById('photoGallery');
+            const indicator = document.getElementById('pageIndicator');
+            const hint = document.getElementById('autoScrollHint');
+            intro.classList.remove('active');
+            setTimeout(() => {
+                gallery.classList.add('active');
+                indicator.style.display = 'flex';
+                hint.classList.add('show');
+                updatePageIndicator(0);
+                startAutoScroll();
+                setTimeout(() => hint.classList.remove('show'), 4000);
+            }, 800);
+        }
+
+        function startAutoScroll() {
+            let scrollSpeed = 0.5;
+            function scrollStep() {
+                window.scrollBy(0, scrollSpeed);
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                if (window.scrollY >= maxScroll - 10) {
+                    if (!prayerShown) {
+                        prayerShown = true;
+                        setTimeout(() => showPrayer(), 2000);
+                    }
+                }
+                autoScrollInterval = requestAnimationFrame(scrollStep);
+            }
+            scrollStep();
+        }
+
+        function showPrayer() {
+            const prayer = document.getElementById('prayerSection');
+            prayer.style.transition = 'opacity 1.5s ease';
+            prayer.style.opacity = '1';
+            prayer.style.pointerEvents = 'all';
+        }
+
+        function createConfetti() {
+            const intro = document.getElementById('birthdayIntro');
+            const colors = ['#ff6b9d', '#ff5c8d', '#fbc2eb', '#ffd700', '#ff69b4'];
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                intro.appendChild(confetti);
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 2;
+                const xMovement = (Math.random() - 0.5) * 300;
+                const rotation = Math.random() * 720;
+                confetti.animate([
+                    { opacity: 0, transform: `translate(0, -50px) rotate(0deg)` },
+                    { opacity: 1, transform: `translate(${xMovement}px, ${window.innerHeight + 100}px) rotate(${rotation}deg)` }
+                ], { duration: duration * 1000, delay: delay * 1000, easing: 'ease-in' });
+                setTimeout(() => confetti.remove(), (duration + delay) * 1000);
+            }
+        }
+
+        function scrollToPage(index) {
+            const page = document.getElementById(`page-${index}`);
+            if (page) page.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updatePageIndicator(index) {
+            const dots = document.querySelectorAll('.page-dot');
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        }
+
+        function handleScroll() {
+            const pages = document.querySelectorAll('.photo-page');
+            const windowHeight = window.innerHeight;
+            pages.forEach((page, index) => {
+                const rect = page.getBoundingClientRect();
+                const pageMiddle = rect.top + rect.height / 2;
+                if (pageMiddle > 0 && pageMiddle < windowHeight && currentPage !== index) {
+                    currentPage = index;
+                    updatePageIndicator(index);
+                }
+            });
+        }
+
+        window.addEventListener('load', () => { createParticles(); generatePhotoPages(); });
+        window.addEventListener('scroll', () => {
+            if (document.getElementById('photoGallery').classList.contains('active')) handleScroll();
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            document.querySelectorAll('.photo-card--3d').forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                    const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+                    card.style.transform = `rotateX(${-(y - rect.height/2)/10}deg) rotateY(${(x - rect.width/2)/10}deg)`;
+                }
+            });
+        });
+        document.addEventListener('mouseleave', () => {
+            document.querySelectorAll('.photo-card--3d').forEach(card => {
+                card.style.transform = 'rotateX(5deg) rotateY(-15deg)';
+            });
+        });
+    </script>
+</body>
+</html>
